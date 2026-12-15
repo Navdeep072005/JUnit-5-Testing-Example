@@ -23,7 +23,7 @@ public class EmailValidatorTest {
             () -> assertTrue(validator.isValidEmail("user-name@example.com"), "Email with hyphen should be valid")
         );
     }
-    
+
     @Test
     public void testInvalidEmailAddresses() {
         // Test various invalid email formats
@@ -49,7 +49,8 @@ public class EmailValidatorTest {
             () -> assertTrue(validator.isCommonProvider("user@outlook.com"), "Outlook should be detected as common provider"),
             () -> assertTrue(validator.isCommonProvider("user@icloud.com"), "iCloud should be detected as common provider"),
             () -> assertFalse(validator.isCommonProvider("user@company.com"), "Business email should not be common provider"),
-            () -> assertFalse(validator.isCommonProvider("invalid-email"), "Invalid email should not be common provider")
+            () -> assertFalse(validator.isCommonProvider("invalid-email"), "Invalid email should not be common provider"),
+                () ->assertTrue(validator.isCommonProvider("  USER@GMAIL.COM  "),"True")
         );
     }
     
@@ -62,7 +63,9 @@ public class EmailValidatorTest {
             () -> assertTrue(validator.isBusinessEmail("user@organization.org"), "Organization email should be business email"),
             () -> assertFalse(validator.isBusinessEmail("user@gmail.com"), "Gmail should not be business email"),
             () -> assertFalse(validator.isBusinessEmail("user@yahoo.com"), "Yahoo should not be business email"),
-            () -> assertFalse(validator.isBusinessEmail("invalid-email"), "Invalid email should not be business email")
+            () -> assertFalse(validator.isBusinessEmail("invalid-email"), "Invalid email should not be business email"),
+                () -> assertTrue(validator.isBusinessEmail("mario@azienda.it"),"True"),
+                () -> assertFalse(validator.isBusinessEmail("mario@gmail.com"),"False")
         );
     }
     
@@ -90,7 +93,10 @@ public class EmailValidatorTest {
             () -> assertFalse(validator.hasValidTLD("user@example.c"), "1-character TLD should be invalid"),
             () -> assertFalse(validator.hasValidTLD("user@example.verylongtld"), "Very long TLD should be invalid"),
             () -> assertFalse(validator.hasValidTLD("user@example"), "No TLD should be invalid"),
-            () -> assertFalse(validator.hasValidTLD("invalid-email"), "Invalid email should have invalid TLD")
+            () -> assertFalse(validator.hasValidTLD("invalid-email"), "Invalid email should have invalid TLD"),
+                () -> assertFalse(validator.hasValidTLD("mario@dominio.123"), "false"),
+                () -> assertTrue(validator.hasValidTLD("mario@dominio.it"),"true")
+
         );
     }
     

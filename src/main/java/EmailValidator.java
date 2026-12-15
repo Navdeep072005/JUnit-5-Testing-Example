@@ -44,8 +44,8 @@ public class EmailValidator {
         if (!isValidEmail(email)) {
             return false;
         }
-        
-        String domain = email.substring(email.indexOf('@') + 1).toLowerCase();
+        String trimmed = email.trim();
+        String domain = trimmed.substring(trimmed.indexOf('@') + 1).toLowerCase();
         String[] commonProviders = {
             "gmail.com", "yahoo.com", "hotmail.com", "outlook.com", 
             "icloud.com", "aol.com", "protonmail.com", "mail.com"
@@ -77,8 +77,8 @@ public class EmailValidator {
         if (!isValidEmail(email)) {
             return false;
         }
-        
-        String username = email.substring(0, email.indexOf('@'));
+        String trimmed = email.trim();
+        String username = trimmed.substring(0, email.indexOf('@'));
         return username.length() >= 3 && username.length() <= 64;
     }
     
@@ -91,8 +91,8 @@ public class EmailValidator {
         if (!isValidEmail(email)) {
             return false;
         }
-        
-        String domain = email.substring(email.indexOf('@') + 1);
+        String trimmed = email.trim();
+        String domain = trimmed.substring(trimmed.indexOf('@') + 1);
         String[] parts = domain.split("\\.");
         
         if (parts.length < 2) {
@@ -100,7 +100,7 @@ public class EmailValidator {
         }
         
         String tld = parts[parts.length - 1];
-        return tld.length() >= 2 && tld.length() <= 6;
+        return tld.matches("[a-zA-Z]{2,6}");
     }
     
     /**
